@@ -1,0 +1,30 @@
+# Build:  podman build -t survive-ml:dev .        (needs ./data populated first)
+# Run:    podman run --rm -p 8000:8000 survive-ml:dev
+#
+# Red Hat UBI base: freely redistributable, runs as non-root (UID 1001) by default,
+# which is also what OpenShift and restrictive PodSecurity policies expect.
+
+# ---- stage 1: train ----------------------------------------------------------
+FROM registry.access.redhat.com/ubi9/python-312 AS train
+WORKDIR /opt/app-root/src
+COPY --chown=1001:0 pyproject.toml ./
+COPY --chown=1001:0 survive_ml ./survive_ml
+RUN pip install --no-cache-dir .
+COPY --chown=1001:0 data ./data
+# Quality gate: the image build fails if a model gets worse than this.
+RUN python -m survive_ml.train --data-dir data --out artifacts --min-accuracy 0.70
+
+# ---- stage 2: runtime ------------------------------------------------------
+FROM registry.access.redhat.com/ubi9/python-312
+WORKDIR /opt/app-root/src
+COPY --chown=1001:0 pyproject.toml ./
+COPY --chown=1001:0 survive_ml ./survive_ml
+RUN pip install --no-cache-dir .
+# Only the trained artifacts cross over: no raw data, no training leftovers.
+COPY --from=train --chown=1001:0 /opt/app-root/src/artifacts ./artifacts
+
+ENV ARTIFACTS_DIR=/opt/app-root/src/artifacts \
+    PYTHONUNBUFFERED=1
+USER 1001
+EXPOSE 8000
+CMD ["uvicorn", "survive_ml.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

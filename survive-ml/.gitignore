@@ -1,0 +1,8 @@
+# Kaggle data: licensed by Kaggle, never commit it
+data/
+# Built by the training step / the image
+artifacts/
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
