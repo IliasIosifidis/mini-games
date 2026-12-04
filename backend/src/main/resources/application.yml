@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/minigames}
+    username: ${DB_USER:minigames}
+    password: ${DB_PASSWORD:minigames}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
