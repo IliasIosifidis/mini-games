@@ -33,7 +33,7 @@ public class AdminController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable UUID id, OAuth2AuthenticationToken auth){
         if (userService.current(auth).getId().equals(id)){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "use DELETE /api/me to delete your own account")
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "use DELETE /api/me to delete your own account");
         }
         userService.delete(id);
     }

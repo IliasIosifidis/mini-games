@@ -1,3 +1,3 @@
 ALTER TABLE users
     ADD COLUMN role VARCHAR(16) NOT NULL DEFAULT 'USER'
-        CONSTRAINT ch_users_role CHECK (role IN ('USER', "ADMIN"));
+        CONSTRAINT ck_users_role CHECK (role IN ('USER', 'ADMIN'));
