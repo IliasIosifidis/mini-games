@@ -40,7 +40,7 @@ public class GameResult {
 
     protected GameResult(){}
 
-    public GameResult(UUID id, UUID userId, String gameId, String outcome, double confidence, String modelVersion, Map<String, Object> features, Instant createdAt) {
+    public GameResult(UUID userId, String gameId, String outcome, double confidence, String modelVersion, Map<String, Object> features) {
         this.userId = userId;
         this.gameId = gameId;
         this.outcome = outcome;

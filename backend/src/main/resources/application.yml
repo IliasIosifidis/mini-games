@@ -9,6 +9,7 @@ spring:
     hibernate:
       ddl-auto: validate
     open-in-view: false
+
   security:
     oauth2:
       client:
@@ -17,3 +18,6 @@ spring:
             client-id: ${GOOGLE_CLIENT_ID}
             client-secret: ${GOOGLE_CLIENT_SECRET}
             scope: openid, profile
+
+games:
+  ml-base-url: ${ML_BASE_URL:http://127.0.0.1:8000}
