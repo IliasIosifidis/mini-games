@@ -28,6 +28,11 @@ public class User {
     @Column(name = "last_login_at", nullable = false)
     private Instant lastLoginAt;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 16)
+    private Role role = Role.USER;
+
+
     protected User(){} // for the JPA
 
 
@@ -45,6 +50,7 @@ public class User {
     }
 
     public UUID getId() {return id;}
+
     public String getProvider() {
         return provider;
     }
@@ -59,5 +65,12 @@ public class User {
     }
     public Instant getLastLoginAt() {
         return lastLoginAt;
+    }
+    public Role getRole() {
+        return role;
+    }
+
+    public boolean isAdmin() {
+        return role == Role.ADMIN;
     }
 }
