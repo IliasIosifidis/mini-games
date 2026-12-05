@@ -1,4 +1,4 @@
-package io.github.iliasiosifidis.minigames.users;
+package io.github.iliasiosifidis.minigames.user;
 
 import jakarta.persistence.*;
 
