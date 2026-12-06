@@ -1,0 +1,29 @@
+# Build:  podman build -t mini-games-frontend:dev frontend/
+# Stage 1: build the static site (HTML/JS/CSS) with Node
+FROM registry.access.redhat.com/ubi9/nodejs-22 AS build
+WORKDIR /opt/app-root/src
+
+# Dependencies first: this layer stays cached until package*.json changes
+COPY --chown=1001:0 package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+
+COPY --chown=1001:0 . .
+RUN npm run build
+
+# Stage 2: runtime. nginx serves the built files and proxies backend paths.
+# Runs as the image's non-root user (1001) and listens on 8080, the UBI nginx defaults.
+FROM registry.access.redhat.com/ubi9/nginx-126
+
+# Extra config for the image's default server (see nginx/app.conf)
+COPY nginx/app.conf /opt/app-root/etc/nginx.default.d/app.conf
+# Only the build output; the default server's root is /opt/app-root/src
+COPY --from=build /opt/app-root/src/dist/ /opt/app-root/src/
+
+# Send nginx logs to the container's stdout/stderr, so `podman logs` shows them
+RUN ln -sf /dev/stdout /var/log/nginx/access.log \
+ && ln -sf /dev/stderr /var/log/nginx/error.log
+
+USER 1001
+EXPOSE 8080
+# The image's default command prints S2I usage help; start nginx in the foreground instead
+CMD ["nginx", "-g", "daemon off;"]

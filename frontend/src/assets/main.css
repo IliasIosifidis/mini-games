@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root {
+  /* Dark native form controls (number spinners, selects, checkboxes) to match the page. */
+  color-scheme: dark;
+}

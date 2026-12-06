@@ -18,7 +18,7 @@ import java.util.Map;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/api/games")
+@RequestMapping("/api")
 public class GameController {
 
     private final MlClient ml;
@@ -31,17 +31,17 @@ public class GameController {
         this.resultService = resultService;
     }
 
-    @GetMapping
+    @GetMapping("/games")
     public List<MlClient.GameSummary> list(){
         return ml.listGames();
     }
 
-    @GetMapping("/{gameId}")
+    @GetMapping("/games/{gameId}")
     public Map<String, Object> schema(@PathVariable String gameId){
         return ml.schema(gameId);
     }
 
-    @PostMapping("/{gameId}/play")
+    @PostMapping("/games/{gameId}/play")
     public PlayResponse play(@PathVariable String gameId,
                              @Valid @RequestBody PlayRequest request,
                              @Nullable OAuth2AuthenticationToken auth){
@@ -54,17 +54,17 @@ public class GameController {
         return new PlayResponse(prediction, resultId);
     }
 
+    @GetMapping("/csrf")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void csrf(CsrfToken token){
+        token.getToken(); // loading the token makes Spring write the XSRF-TOKEN cookie
+    }
+
     @ExceptionHandler(MlClient.InvalidFeaturesException.class)
     public ResponseEntity<String> invalidFeatures(MlClient.InvalidFeaturesException e){
         return ResponseEntity.status(HttpStatus.UNPROCESSABLE_CONTENT)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(e.body());
-    }
-
-    @GetMapping("/api/csrf")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void csrf(CsrfToken token){
-        token.getToken(); // loading the token makes Spring write the XSRF-TOKEN cookie
     }
 
     public record PlayResponse(MlClient.Prediction prediction, @Nullable UUID resultId){}
