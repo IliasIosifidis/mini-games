@@ -1,0 +1,75 @@
+# 1. Default deny: no pod in this namespace accepts any incoming traffic...
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny-ingress
+  namespace: minigames
+spec:
+  podSelector: {}                  # {} = every pod in the namespace
+  policyTypes: [Ingress]
+---
+# 2. ...except these exact paths.
+# frontend: reachable by anyone on 8080 (it's the entry point)
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: frontend-allow-all
+  namespace: minigames
+spec:
+  podSelector:
+    matchLabels: { app: frontend }
+  policyTypes: [Ingress]
+  ingress:
+    - ports:
+        - port: 8080
+---
+# backend: only from the frontend
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: backend-from-frontend
+  namespace: minigames
+spec:
+  podSelector:
+    matchLabels: { app: backend }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: frontend }
+      ports:
+        - port: 8080
+---
+# survive-ml: only from the backend
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: survive-ml-from-backend
+  namespace: minigames
+spec:
+  podSelector:
+    matchLabels: { app: survive-ml }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: backend }
+      ports:
+        - port: 8000
+---
+# postgres: only from the backend
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: postgres-from-backend
+  namespace: minigames
+spec:
+  podSelector:
+    matchLabels: { app: postgres }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: { app: backend }
+      ports:
+        - port: 5432
