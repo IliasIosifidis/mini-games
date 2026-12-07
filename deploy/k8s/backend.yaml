@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: backend-config
+  namespace: minigames
+data:
+  DB_URL: jdbc:postgresql://postgres:5432/minigames
+  ML_BASE_URL: http://survive-ml:8000
+  SERVER_FORWARD_HEADERS_STRATEGY: none
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: minigames
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: backend
+          image: ghcr.io/iliasiosifidis/mini-games-backend:490f067
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef: { name: backend-config }    # DB_URL, ML_BASE_URL
+            - secretRef:    { name: google-oauth }      # GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+          env:
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef: { name: postgres-credentials, key: username }
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: postgres-credentials, key: password }
+          startupProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 2
+            failureThreshold: 30            # allow up to 60 s for the JVM + Flyway to start
+          livenessProbe:
+            httpGet: { path: /actuator/health/liveness, port: http }
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: { path: /actuator/health/readiness, port: http }
+            periodSeconds: 5
+          resources:
+            requests: { cpu: 250m, memory: 512Mi }
+            limits:   { memory: 1Gi }
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend               # must be "backend": nginx proxies to backend:8080
+  namespace: minigames
+spec:
+  selector:
+    app: backend
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http
