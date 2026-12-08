@@ -17,7 +17,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: frontend
-          image: ghcr.io/iliasiosifidis/mini-games-frontend:490f067
+          image: ghcr.io/iliasiosifidis/mini-games-frontend
           ports:
             - name: http
               containerPort: 8080

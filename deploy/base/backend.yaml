@@ -6,7 +6,6 @@ metadata:
 data:
   DB_URL: jdbc:postgresql://postgres:5432/minigames
   ML_BASE_URL: http://survive-ml:8000
-  SERVER_FORWARD_HEADERS_STRATEGY: none
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -14,7 +13,6 @@ metadata:
   name: backend
   namespace: minigames
 spec:
-  replicas: 2
   selector:
     matchLabels:
       app: backend
@@ -27,7 +25,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: backend
-          image: ghcr.io/iliasiosifidis/mini-games-backend:490f067
+          image: ghcr.io/iliasiosifidis/mini-games-backend
           ports:
             - name: http
               containerPort: 8080

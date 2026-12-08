@@ -17,7 +17,7 @@ spec:
         runAsNonRoot: true
       containers:
         - name: survive-ml
-          image: ghcr.io/iliasiosifidis/survive-ml:490f067
+          image: ghcr.io/iliasiosifidis/survive-ml
           ports:
             - name: http
               containerPort: 8000
