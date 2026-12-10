@@ -82,6 +82,22 @@ const themes = {
       book5: '/got/got_dance_with_dragons.png', // A Dance with Dragons
     },
   },
+  hogwarts: {
+    // The Sorting Hat (Harry Potter)
+    background: '/harry_potter/bg.jpg',
+    header: '/harry_potter/title.png',
+    result: '/harry_potter/fate.jpg',
+    fields: {
+      bravery: '/harry_potter/bravery.png',
+      intelligence: '/harry_potter/intelligence.png',
+      loyalty: '/harry_potter/loyalty.png',
+      ambition: '/harry_potter/ambition.png',
+      creativity: '/harry_potter/creativity.png',
+      patience: '/harry_potter/patience.png',
+      cunning: '/harry_potter/cunning.png',
+      rule_breaking: '/harry_potter/rule_breaking.png',
+    },
+  },
 }
 
 /** The game's font class, or undefined for the app's font. */
