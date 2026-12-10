@@ -1,0 +1,23 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: minigames
+  namespace: minigames
+spec:
+  parentRefs:
+    - name: web
+      sectionName: https                   # only on the HTTPS listener
+  hostnames:
+    - minigames-ilias.italynorth.cloudapp.azure.com
+  rules:
+    - matches:
+        - path: { type: PathPrefix, value: /api }
+        - path: { type: PathPrefix, value: /oauth2 }
+        - path: { type: PathPrefix, value: /login }
+        - path: { type: PathPrefix, value: /logout }
+      backendRefs:
+        - name: backend
+          port: 8080
+    - backendRefs:                          # everything else: the Vue app
+        - name: frontend
+          port: 8080
