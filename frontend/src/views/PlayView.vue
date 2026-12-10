@@ -11,6 +11,7 @@ import {
   fieldImageUrl,
   fontClass,
   headerImageUrl,
+  paletteClass,
   imageStyle,
   resultImageUrl,
 } from '@/gameThemes'
@@ -132,7 +133,7 @@ function showValidationErrors(body) {
   </p>
   <p v-else-if="!game" class="text-slate-400">Loading…</p>
 
-  <article v-else class="space-y-5" :class="fontClass(game.id)">
+  <article v-else class="space-y-5" :class="[fontClass(game.id), paletteClass(game.id)]">
     <!-- The game's picture fills the whole window behind the page, darkened for readability.
          -z-10 puts it under the content; the page colour itself is on <body> (main.css). -->
     <div

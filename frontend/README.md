@@ -86,8 +86,12 @@ the frontend too (`podman compose restart frontend`).
 All optional; games and questions without one get a plain card and the app's font.
 Configured in `src/gameThemes.js`.
 
-**Font**: `font` in a game's entry is a `font-*` class from `src/assets/main.css`, applied to
+**Font**: `font` in a game's entry is a `font-*` class from `src/assets/main.css`, applied to its card in the list and to
 the whole game page (e.g. Titanic uses `font-petit-formal`). Load the font itself in `index.html`.
+
+**Colour palette**: `palette` is a `palette-*` class from `src/assets/main.css` that recolours the
+whole game page (text, inputs, button, focus ring, probability bars), e.g. Spaceship Titanic uses
+`palette-lime` (lime-400). Add a palette by copying `palette-lime` and changing the colour.
 
 **Game background**: shown behind the game's card in the list and as the full-window backdrop
 of its page (darkened so the text stays readable). Two ways to add one:

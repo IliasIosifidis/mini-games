@@ -1,12 +1,29 @@
 @import "tailwindcss";
 
-/* font-swanky: display font for headings, loaded from Google Fonts in index.html.
-   It ships in one weight (400), so font-bold makes the browser synthesize the bold. */
-/* font-petit-formal: script font for the Titanic game (gameThemes.js), loaded in index.html.
-   Also a single weight, so its bold is synthesized too. */
+/* Fonts, all loaded from Google Fonts in index.html. Each ships in a single weight (400), so
+   font-bold / font-semibold make the browser synthesize the bold.
+     font-swanky        app title and "Pick a Game"
+     font-petit-formal  the Titanic game (gameThemes.js)
+     font-audiowide     the Spaceship Titanic game (gameThemes.js)
+     font-macondo       the Game of Thrones game (gameThemes.js), Macondo Swash Caps */
 @theme {
   --font-swanky: "Fontdiner Swanky", cursive;
   --font-petit-formal: "Petit Formal Script", cursive;
+  --font-audiowide: "Audiowide", sans-serif;
+  --font-macondo: "Macondo Swash Caps", cursive;
+}
+
+/* Colour palettes for a game page (gameThemes.js). The views draw text, input text, the button,
+   focus rings and the winning probability bar with white and slate-100/300/400; a palette remaps
+   those colours inside the game page only, so no component needs a per-game variant.
+   Errors (red) and "Saved" (emerald) keep their colours. slate-500 is the losing probability bar. */
+@utility palette-lime {
+  color: var(--color-lime-400);
+  --color-white: var(--color-lime-400);
+  --color-slate-100: var(--color-lime-400);
+  --color-slate-300: var(--color-lime-400);
+  --color-slate-400: var(--color-lime-400);
+  --color-slate-500: color-mix(in oklab, var(--color-lime-400) 45%, transparent);
 }
 
 :root {
