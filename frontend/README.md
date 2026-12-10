@@ -18,7 +18,7 @@ src/
   router/index.js     /  ·  /games/:id  ·  /me/results  ·  catch-all "not found"
   views/              one component per page
   components/GameField.vue   one form input, chosen by the field's kind (number / category / boolean)
-  gameImages.js       optional background image per game (see below)
+  gameThemes.js       optional look per game: pictures and font (see below)
 nginx/app.conf        nginx config for the container (SPA routing, caching, reverse proxy)
 Containerfile         multi-stage build on Red Hat UBI images
 ```
@@ -81,16 +81,27 @@ and is only reachable through nginx.
 nginx resolves `backend` once, at startup. If you recreate only the backend container, restart
 the frontend too (`podman compose restart frontend`).
 
-## Background images
+## Game themes (images, font)
 
-Optional, one per game, picked up by file name. No code change needed:
+All optional; games and questions without one get a plain card and the app's font.
+Configured in `src/gameThemes.js`.
 
-```
-src/assets/games/<game id>.jpg     (also .jpeg, .png, .webp, .avif)
-e.g. src/assets/games/titanic.jpg, src/assets/games/hogwarts.webp
-```
+**Font**: `font` in a game's entry is a `font-*` class from `src/assets/main.css`, applied to
+the whole game page (e.g. Titanic uses `font-petit-formal`). Load the font itself in `index.html`.
 
-The image appears behind the game's card in the list and at the top of its page, under a dark
-gradient so the text stays readable. Games without an image get a plain card. The images are
-bundled by Vite (hashed file names), so they are cached like the other assets. Rebuild the
-container image after adding one.
+**Game background**: shown behind the game's card in the list and as the full-window backdrop
+of its page (darkened so the text stays readable). Two ways to add one:
+
+- by file name, no code change: `src/assets/games/<game id>.jpg` (also .jpeg, .png, .webp, .avif).
+  Bundled by Vite with hashed names, so cached like the other assets.
+- listed by hand: put the file in `public/<game id>/` (any name) and set `background` in the
+  `themes` table, e.g. `public/titanic/titanic_bg.png`.
+
+**Question pictures**: a picture behind one question's card, set per field in the same table
+(`fields: { <field name from the game's schema>: '/<game id>/<file>' }`), e.g. the Titanic
+"Ticket class" field (`Pclass`) uses `public/titanic/titanic_ticket.avif`.
+
+**Title and result pictures**: `header` (the card with the game's title) and `result` (the card
+that shows the prediction) in the same table, e.g. Titanic uses `titanic.jpg` and `titanic_fate.webp`.
+
+Rebuild the container image after adding images.

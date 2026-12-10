@@ -2,11 +2,20 @@
 
 /* font-swanky: display font for headings, loaded from Google Fonts in index.html.
    It ships in one weight (400), so font-bold makes the browser synthesize the bold. */
+/* font-petit-formal: script font for the Titanic game (gameThemes.js), loaded in index.html.
+   Also a single weight, so its bold is synthesized too. */
 @theme {
   --font-swanky: "Fontdiner Swanky", cursive;
+  --font-petit-formal: "Petit Formal Script", cursive;
 }
 
 :root {
   /* Dark native form controls (number spinners, selects, checkboxes) to match the page. */
   color-scheme: dark;
+}
+
+/* The page colour lives on <body> rather than on the app's wrapper, so a game's full-window
+   backdrop (fixed, -z-10, see PlayView) can sit between the two. */
+body {
+  background-color: var(--color-slate-950);
 }

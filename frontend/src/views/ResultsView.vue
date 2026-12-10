@@ -78,7 +78,7 @@ async function deleteAccount() {
     <p class="text-slate-300">Log in to keep and see your results.</p>
     <button
       type="button"
-      class="cursor-pointer rounded-md bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-200"
+      class="cursor-pointer bg-white px-4 py-2 font-medium text-slate-900 hover:bg-slate-200"
       @click="auth.login()"
     >
       Log in with Google
@@ -92,9 +92,9 @@ async function deleteAccount() {
       No results yet. <RouterLink to="/" class="underline hover:text-white">Play a game</RouterLink> to get one.
     </p>
 
-    <div v-else class="mt-8 overflow-x-auto rounded-xl border border-slate-800">
+    <div v-else class="mt-8 overflow-x-auto border border-slate-800 bg-black/50">
       <table class="w-full text-left text-sm">
-        <thead class="bg-slate-900 text-slate-400">
+        <thead class="bg-black/50 text-slate-400">
           <tr>
             <th class="px-4 py-3 font-medium">Game</th>
             <th class="px-4 py-3 font-medium">Outcome</th>
@@ -120,7 +120,7 @@ async function deleteAccount() {
       <p class="mt-1 text-sm text-slate-500">Removes your account, all your results and logs you out everywhere.</p>
       <button
         type="button"
-        class="mt-3 cursor-pointer rounded-md border border-red-800 px-3 py-1.5 text-sm text-red-400 hover:bg-red-950"
+        class="mt-3 cursor-pointer border border-red-800 px-3 py-1.5 text-sm text-red-400 hover:bg-red-950"
         @click="deleteAccount"
       >
         Delete my account

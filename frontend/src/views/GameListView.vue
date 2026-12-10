@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import * as api from '@/api'
 import { percent } from '@/format'
-import { backgroundStyle } from '@/gameImages'
+import { backgroundStyle } from '@/gameThemes'
 import AuthMenu from '@/components/AuthMenu.vue'
 
 const games = ref(null) // null while loading
@@ -32,7 +32,7 @@ onMounted(async () => {
     <li v-for="game in games" :key="game.id">
       <RouterLink
         :to="`/games/${game.id}`"
-        class="block overflow-hidden rounded-xl border border-slate-800 bg-slate-900 bg-cover bg-center transition hover:border-slate-500"
+        class="block overflow-hidden border border-slate-800 bg-black/50 bg-cover bg-center transition hover:border-slate-500"
         :style="backgroundStyle(game.id)"
       >
         <!-- Dark gradient keeps the text readable when the game has a background image -->

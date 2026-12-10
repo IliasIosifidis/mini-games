@@ -32,7 +32,7 @@ async function logout() {
     <button
       v-else
       type="button"
-      class="cursor-pointer rounded-md bg-white px-3 py-1.5 font-medium text-slate-900 hover:bg-slate-200"
+      class="cursor-pointer bg-white px-3 py-1.5 font-medium text-slate-900 hover:bg-slate-200"
       @click="auth.login()"
     >
       Log in with Google
