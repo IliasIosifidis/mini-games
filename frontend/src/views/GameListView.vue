@@ -3,7 +3,7 @@ import { onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import * as api from '@/api'
 import { percent } from '@/format'
-import { backgroundStyle, fontClass } from '@/gameThemes'
+import { backgroundStyle, fontClass, imageStyle } from '@/gameThemes'
 import AuthMenu from '@/components/AuthMenu.vue'
 
 const games = ref(null) // null while loading
@@ -20,6 +20,16 @@ onMounted(async () => {
 </script>
 
 <template>
+  <!-- The home page's picture fills the whole window behind the page, lightly darkened.
+       Same layering as a game's backdrop in PlayView (-z-10, page colour on <body>). -->
+  <div
+    class="fixed inset-0 -z-10 bg-cover bg-center"
+    :style="imageStyle('/random_bg.png')"
+    aria-hidden="true"
+  >
+    <div class="size-full bg-black/30"></div>
+  </div>
+
   <div class="flex flex-wrap items-center justify-between gap-4">
     <h1 class="font-swanky text-2xl font-bold">Pick a Game</h1>
     <AuthMenu />

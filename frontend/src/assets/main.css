@@ -2,15 +2,20 @@
 
 /* Fonts, all loaded from Google Fonts in index.html. Each ships in a single weight (400), so
    font-bold / font-semibold make the browser synthesize the bold.
+     font-sans          the app's default font for all text: Mystery Quest
+                        (replaces Tailwind's system font; the fonts below override it where used)
      font-swanky        app title and "Pick a Game"
      font-petit-formal  the Titanic game (gameThemes.js)
      font-audiowide     the Spaceship Titanic game (gameThemes.js)
-     font-macondo       the Game of Thrones game (gameThemes.js), Macondo Swash Caps */
+     font-macondo       the Game of Thrones game (gameThemes.js), Macondo Swash Caps
+     font-medieval      the Harry Potter game (gameThemes.js), MedievalSharp */
 @theme {
+  --font-sans: "Mystery Quest", ui-sans-serif, system-ui, sans-serif;
   --font-swanky: "Fontdiner Swanky", cursive;
   --font-petit-formal: "Petit Formal Script", cursive;
   --font-audiowide: "Audiowide", sans-serif;
   --font-macondo: "Macondo Swash Caps", cursive;
+  --font-medieval: "MedievalSharp", cursive;
 }
 
 /* Colour palettes for a game page (gameThemes.js). The views draw text, input text, the button,

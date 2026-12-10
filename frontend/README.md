@@ -88,6 +88,7 @@ Configured in `src/gameThemes.js`.
 
 **Font**: `font` in a game's entry is a `font-*` class from `src/assets/main.css`, applied to its card in the list and to
 the whole game page (e.g. Titanic uses `font-petit-formal`). Load the font itself in `index.html`.
+Everything without a game font uses the app's default font, Mystery Quest (`--font-sans` in `main.css`).
 
 **Colour palette**: `palette` is a `palette-*` class from `src/assets/main.css` that recolours the
 whole game page (text, inputs, button, focus ring, probability bars), e.g. Spaceship Titanic uses
@@ -107,5 +108,8 @@ of its page (darkened so the text stays readable). Two ways to add one:
 
 **Title and result pictures**: `header` (the card with the game's title) and `result` (the card
 that shows the prediction) in the same table, e.g. Titanic uses `titanic.jpg` and `titanic_fate.webp`.
+
+**Home page background**: `public/random_bg.png`, the full-window backdrop of the games list
+(set in `src/views/GameListView.vue`). Replace the file to change it.
 
 Rebuild the container image after adding images.

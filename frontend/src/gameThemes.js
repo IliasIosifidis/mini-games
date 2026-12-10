@@ -84,6 +84,7 @@ const themes = {
   },
   hogwarts: {
     // The Sorting Hat (Harry Potter)
+    font: 'font-medieval',
     background: '/harry_potter/bg.jpg',
     header: '/harry_potter/title.png',
     result: '/harry_potter/fate.jpg',
@@ -96,6 +97,23 @@ const themes = {
       patience: '/harry_potter/patience.png',
       cunning: '/harry_potter/cunning.png',
       rule_breaking: '/harry_potter/rule_breaking.png',
+    },
+  },
+  mushroom: {
+    // Forage or Perish
+    background: '/forage_or_perish/bg.jpg',
+    header: '/forage_or_perish/title.jpg',
+    result: '/forage_or_perish/fate.jpg',
+    fields: {
+      odor: '/forage_or_perish/odor.jpg',
+      'spore-print-color': '/forage_or_perish/spores.jpg',
+      'gill-size': '/forage_or_perish/gill_size.jpg',
+      'gill-color': '/forage_or_perish/gill_color.jpg',
+      'cap-color': '/forage_or_perish/cap_color.jpg',
+      bruises: '/forage_or_perish/bruises.jpg', // Bruises when touched
+      'ring-type': '/forage_or_perish/ring.jpg',
+      population: '/forage_or_perish/population.jpg',
+      habitat: '/forage_or_perish/habitat.jpg',
     },
   },
 }
