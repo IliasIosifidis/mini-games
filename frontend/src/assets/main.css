@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* font-swanky: display font for headings, loaded from Google Fonts in index.html.
+   It ships in one weight (400), so font-bold makes the browser synthesize the bold. */
+@theme {
+  --font-swanky: "Fontdiner Swanky", cursive;
+}
+
 :root {
   /* Dark native form controls (number spinners, selects, checkboxes) to match the page. */
   color-scheme: dark;

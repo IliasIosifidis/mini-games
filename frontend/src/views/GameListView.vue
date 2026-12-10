@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import * as api from '@/api'
 import { percent } from '@/format'
 import { backgroundStyle } from '@/gameImages'
+import AuthMenu from '@/components/AuthMenu.vue'
 
 const games = ref(null) // null while loading
 const loadFailed = ref(false)
@@ -19,8 +20,11 @@ onMounted(async () => {
 </script>
 
 <template>
-  <h1 class="text-3xl font-bold">Pick a Game</h1>
-  
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h1 class="font-swanky text-2xl font-bold">Pick a Game</h1>
+    <AuthMenu />
+  </div>
+
   <p v-if="loadFailed" class="mt-8 text-red-400">Could not load the games. Is the backend running?</p>
   <p v-else-if="!games" class="mt-8 text-slate-400">Loading…</p>
 
