@@ -1,0 +1,4 @@
+# Terraform: state contains secrets, providers are downloaded
+infra/azure/.terraform/
+infra/azure/terraform.tfstate*
+infra/azure/tfplan
