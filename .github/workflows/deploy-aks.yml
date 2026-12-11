@@ -1,0 +1,52 @@
+name: Deploy to AKS
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']   # README edits don't redeploy
+  workflow_dispatch:          # adds a "Run workflow" button for manual runs
+
+permissions:
+  contents: read
+  packages: write             # push to GHCR with the built-in token
+  id-token: write             # lets GitHub issue the OIDC token Azure trusts
+
+env:
+  REGISTRY: ghcr.io/iliasiosifidis
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set image tag to short commit hash
+        run: echo "TAG=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push images
+        run: |
+          docker build -t $REGISTRY/mini-games-backend:$TAG -f backend/Containerfile backend
+          docker build -t $REGISTRY/mini-games-frontend:$TAG -f frontend/Containerfile frontend
+          docker push $REGISTRY/mini-games-backend:$TAG
+          docker push $REGISTRY/mini-games-frontend:$TAG
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy to AKS
+        run: |
+          az aks get-credentials -g rg-minigames -n aks-minigames
+          cd deploy/overlays/aks
+          kustomize edit set image $REGISTRY/mini-games-backend:$TAG $REGISTRY/mini-games-frontend:$TAG
+          kubectl apply -k .
+          kubectl -n minigames rollout status deployment/backend --timeout=180s
+          kubectl -n minigames rollout status deployment/frontend --timeout=180s
