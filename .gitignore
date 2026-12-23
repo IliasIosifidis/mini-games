@@ -2,3 +2,5 @@
 infra/azure/.terraform/
 infra/azure/terraform.tfstate*
 infra/azure/tfplan
+infra/aws/.terraform/
+infra/aws/terraform.tfstate*
