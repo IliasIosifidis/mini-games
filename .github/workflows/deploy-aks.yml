@@ -11,6 +11,10 @@ permissions:
   packages: write             # push to GHCR with the built-in token
   id-token: write             # lets GitHub issue the OIDC token Azure trusts
 
+concurrency:
+  group: deploy-aks
+  cancel-in-progress: false   # finish the running deploy, then start the next
+
 env:
   REGISTRY: ghcr.io/iliasiosifidis
 
